@@ -1,0 +1,9 @@
+# ByteTrack configuration for Ultralytics model.track().
+# CPU-friendly: no appearance embedding model, pure motion/IoU association.
+tracker_type: bytetrack
+track_high_thresh: 0.5    # first association threshold
+track_low_thresh: 0.1     # second association threshold
+new_track_thresh: 0.6     # threshold to spawn a new track
+track_buffer: 30          # frames to keep a lost track before deletion
+match_thresh: 0.8         # IoU matching threshold
+fuse_score: true          # fuse confidence into association cost

@@ -1,0 +1,3 @@
+# Environmental Sensor service — tiny footprint (MQTT in, HTTP out).
+paho-mqtt==1.6.1
+requests==2.32.3

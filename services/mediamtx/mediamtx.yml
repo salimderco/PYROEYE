@@ -1,0 +1,49 @@
+# =============================================================================
+# MediaMTX configuration (Priority 5 / 16)
+# Streaming server that ingests RTSP from cameras and re-publishes them over
+# RTSP (for the YOLO service), WebRTC (low-latency mobile), and HLS (fallback).
+#
+# Run native:  ./mediamtx mediamtx.yml
+# Run docker:  see services/mediamtx/README.md + docker-compose.yml
+# =============================================================================
+
+logLevel: info
+logDestinations: [stdout]
+
+# ---- Protocol endpoints ----
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+hlsAlwaysRemux: yes        # keep HLS ready even with no viewer yet
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsAllowOrigins: ['*']     # allow browsers to load HLS streams cross-origin
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigins: ['*']  # allow browsers to POST WHEP offers cross-origin
+webrtcLocalUDPAddress: :8189
+# Tell MediaMTX to advertise the Windows host IP in WebRTC ICE candidates.
+# Required because Docker containers have internal 172.x IPs that Chrome can't
+# reach — the host IP with Docker's UDP port mapping is the reachable address.
+webrtcAdditionalHosts: ["192.168.1.5"]
+
+api: yes
+apiAddress: :9997          # control API used by the camera registration workflow
+
+# ---- Paths (cameras) ----
+# Each camera is a "path". The source pulls from the physical RTSP camera and
+# MediaMTX fans it out to all clients + the YOLO service. Add one block per
+# camera, OR use the runtime API (see README) so NO restart/code change is
+# needed to add cameras (Priority 16 requirement).
+paths:
+  cam1:
+    source: publisher       # FFmpeg bridge pushes here (camera uses non-standard Content-Base)
+
+  # Catch-all for dynamically registered cameras pushed via the API.
+  "~^cam[0-9]+$":
+    source: publisher

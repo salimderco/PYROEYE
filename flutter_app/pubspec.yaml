@@ -1,0 +1,57 @@
+name: surveillance_v2
+description: Professional AI surveillance client (V2)
+publish_to: "none"
+version: 2.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2          # state management (real-time, no polling)
+  http: ^1.2.2              # REST calls (initial load + actions)
+  mqtt_client: ^10.2.1      # live event subscription (Priority 1)
+  fl_chart: ^0.69.0         # analytics charts (Priority 9)
+  web_socket_channel: ^3.0.0  # backend /ws/events real-time fallback
+  intl: ^0.19.0             # timestamp formatting
+  google_fonts: ^6.2.1      # PyroEye brand type (Plus Jakarta Sans / Space Grotesk / IBM Plex Mono)
+
+  # Live video (Priority 1/2)
+  flutter_webrtc: ^1.5.2   # WebRTC/WHEP low-latency player (preferred)
+  video_player: ^2.9.1      # HLS fallback + recording playback
+  shared_preferences: ^2.3.2  # persist the single server configuration (host/port/tls)
+
+  # ---- Add for push notifications (Priority 6) ----
+  # firebase_core: ^3.6.0
+  # firebase_messaging: ^15.1.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1   # PyroEye launcher icons (android/ios/web/windows)
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
+
+# PyroEye brand launcher icons — run: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: "assets/brand/pyroeye_icon.png"
+  android: true
+  adaptive_icon_background: "#16308C"
+  adaptive_icon_foreground: "assets/brand/pyroeye_foreground.png"
+  ios: true
+  remove_alpha_ios: true
+  web:
+    generate: true
+    image_path: "assets/brand/pyroeye_icon.png"
+    background_color: "#16308C"
+    theme_color: "#16308C"
+  windows:
+    generate: true
+    image_path: "assets/brand/pyroeye_icon.png"
+    icon_size: 256

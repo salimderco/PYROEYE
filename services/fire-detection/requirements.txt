@@ -1,0 +1,8 @@
+# Fire & Smoke Detection microservice.
+# CPU-only YOLOv8 inference (matches the surveillance AI service stack).
+ultralytics==8.3.0
+torch==2.2.2
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+paho-mqtt==1.6.1
+requests==2.32.3

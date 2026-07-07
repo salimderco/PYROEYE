@@ -1,0 +1,33 @@
+# =============================================================================
+# docker-compose.firesafety.yml — Fire Safety subsystem services
+#
+# These are ADDITIVE and independently deployable. The core stack
+# (docker-compose.yml: mosquitto, mediamtx, backend) is untouched and must be
+# running first (they share the broker + backend on the host network).
+#
+#   docker compose -f docker-compose.firesafety.yml up -d
+#   docker compose -f docker-compose.firesafety.yml up -d sensor-service   # just one
+# =============================================================================
+services:
+  # Environmental Sensor service — MQTT sensor ingestion -> backend.
+  sensor-service:
+    build:
+      context: ./services/sensor-service
+      dockerfile: Dockerfile
+    network_mode: host
+    env_file:
+      - ./services/sensor-service/.env
+    restart: unless-stopped
+
+  # Fire & Smoke Detection service — one per camera. Mount a models dir so the
+  # downloaded/placed model weights persist across restarts.
+  fire-detection:
+    build:
+      context: ./services/fire-detection
+      dockerfile: Dockerfile
+    network_mode: host
+    env_file:
+      - ./services/fire-detection/.env
+    volumes:
+      - ./services/fire-detection/models:/app/models
+    restart: unless-stopped

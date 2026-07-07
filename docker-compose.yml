@@ -1,0 +1,41 @@
+# =============================================================================
+# docker-compose.yml — V2 core services
+# Brings up Mosquitto, MediaMTX, and the FastAPI backend. The AI inference
+# service(s) and recorder run as separate processes/containers per camera
+# (see README) so you can scale them independently.
+#
+#   docker compose up -d
+# =============================================================================
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    network_mode: host
+    volumes:
+      - ./services/mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    restart: unless-stopped
+
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    network_mode: host
+    volumes:
+      - ./services/mediamtx/mediamtx.yml:/mediamtx.yml:ro
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./services/backend
+      dockerfile: Dockerfile
+    network_mode: host
+    env_file:
+      - ./services/backend/.env
+    volumes:
+      - ./storage:/app/storage
+      - backend_db:/app
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  backend_db:

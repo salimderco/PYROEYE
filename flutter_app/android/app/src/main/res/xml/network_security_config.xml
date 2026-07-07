@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PyroEye talks to a self-hosted backend / MediaMTX that is plain HTTP on the LAN
+  (arbitrary IP that changes between deployments), so cleartext must be permitted.
+  A cloud/remote deployment simply uses https:// URLs and is unaffected by this.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

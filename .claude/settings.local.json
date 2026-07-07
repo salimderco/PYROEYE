@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(docker compose ps --format table 2>&1)",
+      "Bash(xxd)",
+      "Bash(python -c ' *)",
+      "Bash(perl -ne 'while\\(/\\([^\\\\x00-\\\\x7f]\\)/g\\){print \\\\\"non-ascii line $.: \\\\\", ord\\($1\\), \\\\\"\\\\n\\\\\"}' .env)"
+    ]
+  }
+}

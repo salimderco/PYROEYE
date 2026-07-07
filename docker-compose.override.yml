@@ -1,0 +1,40 @@
+# Windows compatibility override — replaces network_mode:host with bridge +
+# explicit port mappings so services are reachable at localhost on the Windows host.
+services:
+  mosquitto:
+    network_mode: ""
+    networks:
+      - surveillance
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+
+  mediamtx:
+    network_mode: ""
+    networks:
+      - surveillance
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+      - "8189:8189/udp"
+      - "9997:9997"
+
+  backend:
+    network_mode: ""
+    networks:
+      - surveillance
+    ports:
+      - "8000:8000"
+    environment:
+      MQTT_HOST: mosquitto
+
+  # NOTE: per-camera ffmpeg bridges are no longer defined here. They are
+  # provisioned dynamically by the host camera manager
+  # (services/camera-manager) from the backend's camera list, so adding a
+  # camera in the app brings up its bridge + inference automatically — no
+  # compose edits per camera. See services/camera-manager/README.md.
+
+networks:
+  surveillance:
+    driver: bridge
